@@ -38,3 +38,87 @@ h1 {
   align-items: center;
   margin-bottom: 15px;
 }
+
+.filters button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #e0e6f1;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.filters .active {
+  background: #3b82f6;
+  color: white;
+}
+
+.job-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.job-card h4 {
+  margin: 0 0 5px;
+}
+
+.job-meta {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.not {
+  background: #e5e7eb;
+}
+
+.interview {
+  background: #d1fae5;
+  color: green;
+}
+
+.rejected {
+  background: #fee2e2;
+  color: red;
+}
+
+.actions button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-interview {
+  background: #10b981;
+  color: white;
+}
+
+.btn-reject {
+  background: #ef4444;
+  color: white;
+}
+
+.delete {
+  float: right;
+  cursor: pointer;
+  color: gray;
+}
+
+@media (max-width: 768px) {
+  .stats {
+    flex-direction: column;
+  }
+}

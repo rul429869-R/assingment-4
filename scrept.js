@@ -31,3 +31,53 @@ function renderJobs(filter="All") {
     updateStats();
     return;
   }
+filtered.forEach((job, index) => {
+    jobList.innerHTML += `
+      <div class="job-card">
+        <span class="delete" onclick="deleteJob(${index})">🗑</span>
+        <h4>${job.company}</h4>
+        <div class="job-meta">${job.role} • ${job.location} • ${job.salary}</div>
+        <div class="badge ${getClass(job.status)}">${job.status}</div>
+        <div class="actions">
+          <button class="btn-interview" onclick="updateStatus(${index},'Interview')">Interview</button>
+          <button class="btn-reject" onclick="updateStatus(${index},'Rejected')">Rejected</button>
+        </div>
+      </div>
+    `;
+  });
+
+  updateStats();
+}
+
+function updateStatus(index,status){
+  jobs[index].status=status;
+  renderJobs(status); // 🔥 filter same রাখবে
+}
+
+function deleteJob(index){
+  jobs.splice(index,1);
+  renderJobs();
+}
+
+function getClass(status){
+  if(status==="Interview") return "interview";
+  if(status==="Rejected") return "rejected";
+  return "not";
+}
+
+function updateStats(){
+  document.getElementById("total").textContent = jobs.length;
+  document.getElementById("interview").textContent =
+    jobs.filter(j=>j.status==="Interview").length;
+  document.getElementById("rejected").textContent =
+    jobs.filter(j=>j.status==="Rejected").length;
+}
+
+function filterJobs(type){
+  document.querySelectorAll(".filters button")
+    .forEach(btn=>btn.classList.remove("active"));
+  event.target.classList.add("active");
+  renderJobs(type);
+}
+
+renderJobs();
