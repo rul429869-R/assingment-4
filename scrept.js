@@ -31,7 +31,8 @@ function renderJobs(filter="All") {
     updateStats();
     return;
   }
-filtered.forEach((job, index) => {
+
+  filtered.forEach((job, index) => {
     jobList.innerHTML += `
       <div class="job-card">
         <span class="delete" onclick="deleteJob(${index})">🗑</span>
